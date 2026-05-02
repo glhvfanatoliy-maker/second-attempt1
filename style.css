@@ -1,0 +1,1660 @@
+/* =========================
+   🌸 БАЗОВІ СТИЛІ
+   ========================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2d1b2d;
+
+    background: linear-gradient(-45deg, #ffd6e0, #ffe4ec, #ffc1d1, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 15% 85%, rgba(255, 143, 163, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 105, 180, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 240, 245, 0.55) 0%, transparent 60%);
+}
+
+/* =========================
+   💕 ЛЕТЮЧІ СЕРДЕЧКА
+   ========================= */
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.5rem;
+    user-select: none;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.6); opacity: 0; }
+    10%  { opacity: 0.85; }
+    50%  { transform: translateY(-50vh) translateX(20px) rotate(20deg) scale(1); }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-110vh) translateX(-30px) rotate(-15deg) scale(1.1); opacity: 0; }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.2rem;
+    z-index: 9998;
+    animation: sparkleFade 0.8s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+    0%   { transform: translate(-50%, -50%) scale(0.5) rotate(0deg);   opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.4) rotate(180deg); opacity: 0; }
+}
+
+/* =========================
+   📦 КОНТЕЙНЕР
+   ========================= */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 720px;
+    width: 100%;
+    animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   🌷 ЗАГОЛОВКИ І ТЕКСТ
+   ========================= */
+h1 {
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    color: #c2185b;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 rgba(214, 51, 132, 0.18);
+    line-height: 1.25;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-1deg); }
+    50%      { transform: rotate(1deg); }
+}
+
+p {
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    line-height: 1.6;
+    color: #5d2a4a;
+}
+
+/* =========================
+   🖼 GIF
+   ========================= */
+.gif-container {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+}
+
+#cat-gif {
+    width: clamp(160px, 40vw, 220px);
+    height: clamp(160px, 40vw, 220px);
+    object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(214, 51, 132, 0.25));
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    border-radius: 50%;
+}
+
+#cat-gif:hover {
+    transform: scale(1.04) rotate(-2deg);
+}
+
+/* =========================
+   🔘 КНОПКИ
+   ========================= */
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+#yes-btn {
+    background: linear-gradient(135deg, #66bb6a, #43a047);
+    color: white;
+    border-radius: 18px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    padding: 18px 45px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, font-size 0.3s ease, padding 0.3s ease;
+    box-shadow: 0 8px 24px rgba(76, 175, 80, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 3;
+}
+
+#yes-btn:hover {
+    transform: scale(1.07) translateY(-2px);
+    box-shadow: 0 12px 32px rgba(76, 175, 80, 0.55), inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+#yes-btn:active { transform: scale(0.97); }
+
+#no-btn {
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    color: white;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 28px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, font-size 0.3s ease, padding 0.3s ease;
+    box-shadow: 0 4px 14px rgba(231, 76, 60, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+    z-index: 2;
+}
+
+#no-btn:hover  { transform: scale(1.05); }
+#no-btn:active { transform: scale(0.95); }
+
+/* =========================
+   📝 TOAST
+   ========================= */
+#tease-toast {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: #c2185b;
+    font-weight: 700;
+    font-style: italic;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    min-height: 1.6rem;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+
+#tease-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   🎵 КНОПКА МУЗИКИ
+   ========================= */
+#music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    font-size: 1.4rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(214, 51, 132, 0.25);
+    z-index: 100;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#music-toggle:hover {
+    transform: scale(1.1) rotate(8deg);
+    box-shadow: 0 8px 24px rgba(214, 51, 132, 0.4);
+}
+
+#music-toggle:active { transform: scale(0.95); }
+
+/* =========================
+   💖 СТОРІНКА «ТАК»
+   ========================= */
+.yes-container h1.yes-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+    animation: bounceTitle 0.7s ease infinite alternate;
+    background: linear-gradient(90deg, #e91e63, #ff6090, #e91e63);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+@keyframes bounceTitle {
+    from { transform: translateY(0)    scale(1); }
+    to   { transform: translateY(-14px) scale(1.03); }
+}
+
+.yes-message {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #ad1457;
+    font-weight: 800;
+    margin-top: 12px;
+    animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 0 rgba(233, 30, 99, 0); }
+    50%      { text-shadow: 0 0 18px rgba(233, 30, 99, 0.45); }
+}
+
+.yes-extra {
+    margin-top: 28px;
+    font-size: 1rem;
+    color: #6d1b4a;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.18);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+   💌 ВСТУПНИЙ ЕКРАН
+   ========================= */
+#startScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: linear-gradient(-45deg, #ffd6e0, #ffe4ec, #ffc1d1, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#startScreen.fade-out {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+#startScreen .card {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    padding: 38px 32px;
+    max-width: 520px;
+    box-shadow: 0 20px 50px rgba(214, 51, 132, 0.18);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+#startScreen h1 { margin-bottom: 18px; }
+
+#startScreen .btn {
+    margin-top: 24px;
+    background: linear-gradient(135deg, #ec407a, #c2185b);
+    color: white;
+    border-radius: 18px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    padding: 14px 38px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.45), inset 0 -4px 0 rgba(0,0,0,0.15);
+    letter-spacing: 0.5px;
+}
+
+#startScreen .btn:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 12px 32px rgba(194, 24, 91, 0.6), inset 0 -4px 0 rgba(0,0,0,0.15);
+}
+
+#startScreen .btn:active { transform: scale(0.96); }
+
+#mainContent {
+    display: none;
+    animation: fadeInUp 0.7s ease both;
+}
+
+/* =========================
+   🎬 КРОК 2: СЦЕНА З ВІДЕО
+   ========================= */
+#videoStep {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px;
+    overflow-y: auto;
+
+    background: linear-gradient(-45deg, #ffd6e0, #ffe4ec, #ffc1d1, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#videoStep.show {
+    display: flex;
+    animation: fadeInUp 0.7s ease both;
+}
+
+#videoStep.fade-out {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.video-scene {
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.video-title {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: #c2185b;
+    font-weight: 900;
+    text-shadow: 2px 2px 0 rgba(214, 51, 132, 0.18);
+    line-height: 1.3;
+    margin: 0;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+.phone-and-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* 📱 Стилізований телефон */
+.phone {
+    position: relative;
+    background: linear-gradient(135deg, #2a2a2e 0%, #1a1a1d 50%, #2a2a2e 100%);
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        0 8px 20px rgba(214, 51, 132, 0.25),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    animation: phoneFloat 4s ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-8px) rotate(1deg); }
+}
+
+.phone.landscape {
+    width: min(560px, 92vw);
+    aspect-ratio: 16 / 10;
+}
+
+.phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.phone-screen video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.phone-notch {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 70px;
+    background: #0a0a0a;
+    border-radius: 4px;
+    z-index: 3;
+}
+
+.phone-shine {
+    position: absolute;
+    inset: 12px;
+    border-radius: 24px;
+    pointer-events: none;
+    background: linear-gradient(125deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0) 35%,
+        rgba(255, 255, 255, 0) 65%,
+        rgba(255, 255, 255, 0.08) 100%);
+    z-index: 2;
+}
+
+/* 🖼 Polaroid */
+.polaroid {
+    background: #fffaf3;
+    padding: 14px 14px 38px 14px;
+    border-radius: 4px;
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.18),
+        0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: rotate(5deg);
+    transition: transform 0.4s ease;
+    width: 220px;
+    flex-shrink: 0;
+    animation: polaroidFloat 5s ease-in-out infinite;
+}
+
+.polaroid:hover { transform: rotate(0deg) scale(1.04); }
+
+@keyframes polaroidFloat {
+    0%, 100% { transform: rotate(5deg) translateY(0); }
+    50%      { transform: rotate(5deg) translateY(-6px); }
+}
+
+.polaroid-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, #ffd1dc 0%, #ffb3c6 100%);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.polaroid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid-photo.no-photo::before {
+    content: '💕';
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(214, 51, 132, 0.3));
+}
+
+.polaroid-caption {
+    margin-top: 14px;
+    font-family: 'Caveat', 'Nunito', cursive;
+    font-size: 1.4rem;
+    color: #5d2a4a;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.next-btn {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #ec407a, #c2185b);
+    color: white;
+    border-radius: 18px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 14px 42px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.45), inset 0 -4px 0 rgba(0,0,0,0.15);
+    letter-spacing: 0.5px;
+}
+
+.next-btn:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 12px 32px rgba(194, 24, 91, 0.6), inset 0 -4px 0 rgba(0,0,0,0.15);
+}
+
+.next-btn:active { transform: scale(0.96); }
+
+/* =========================
+   🎁 ЛІЧИЛЬНИК + КЛІКИ
+   ========================= */
+.heart-counter {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 800;
+    color: #c2185b;
+    box-shadow: 0 4px 14px rgba(214, 51, 132, 0.2);
+    z-index: 100;
+    user-select: none;
+    transition: transform 0.18s ease;
+    font-size: 0.95rem;
+}
+
+.heart-counter.bump { transform: scale(1.18); }
+
+.click-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    z-index: 9999;
+    animation: clickHeart 1s ease-out forwards;
+}
+
+@keyframes clickHeart {
+    0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    100% { transform: translate(-50%, -120%) scale(1.6); opacity: 0; }
+}
+
+/* =========================
+   📱 АДАПТИВНІСТЬ
+   ========================= */
+@media (max-width: 600px) {
+    .container { padding: 24px 14px; }
+    .buttons { gap: 14px; }
+    #yes-btn { font-size: 1.4rem; padding: 16px 38px; }
+    #no-btn  { font-size: 0.95rem; padding: 11px 22px; }
+    #startScreen .card { padding: 28px 22px; }
+    #music-toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+        bottom: 14px;
+        right: 14px;
+    }
+    .heart-counter { font-size: 0.85rem; padding: 6px 12px; }
+
+    .phone-and-frame { gap: 18px; }
+    .polaroid { width: 170px; padding: 10px 10px 30px 10px; }
+    .polaroid-caption { font-size: 1.2rem; }
+    .phone { padding: 10px; border-radius: 28px; }
+    .phone-screen { border-radius: 18px; }
+    .phone-shine { inset: 10px; border-radius: 18px; }
+    .next-btn { font-size: 1.15rem; padding: 12px 36px; }
+}
+
+/* =========================
+   💌 КРОК 3: ЛИСТ
+   ========================= */
+#letterStep {
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    align-items: safe center;
+    text-align: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+
+    background: linear-gradient(-45deg, #ffd6e0, #ffe4ec, #ffc1d1, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#letterStep.show {
+    display: flex;
+    animation: fadeInUp 0.7s ease both;
+}
+
+#letterStep.fade-out {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.letter-scene {
+    max-width: 640px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.letter-title {
+    font-size: clamp(1.2rem, 3.6vw, 1.8rem);
+    color: #c2185b;
+    font-weight: 800;
+    text-shadow: 1px 1px 0 rgba(214, 51, 132, 0.18);
+    line-height: 1.45;
+    margin: 0;
+    font-style: italic;
+}
+
+/* 📨 Конверт */
+.envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.envelope-wrap.opened {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.85);
+    pointer-events: none;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    border-radius: 8px;
+    box-shadow:
+        0 18px 40px rgba(194, 24, 91, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+    animation: envelopeBob 3s ease-in-out infinite;
+}
+
+.envelope-wrap:hover .envelope {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+@keyframes envelopeBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f5b8c8, #ec88a4);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3);
+}
+
+.envelope-paper-peek {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 130px;
+    background: #fffaf3;
+    border-radius: 4px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    background: linear-gradient(135deg, #ec88a4, #d6638a);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.65, -0.2, 0.4, 1.2);
+    z-index: 2;
+    border-radius: 8px 8px 0 0;
+}
+
+.envelope-wrap.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.arrow-down {
+    font-size: 2.2rem;
+    color: #c2185b;
+    font-weight: 900;
+    animation: arrowBounce 1.2s ease-in-out infinite;
+    line-height: 1;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50%      { transform: translateY(8px); opacity: 1; }
+}
+
+.envelope-hint {
+    color: #c2185b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Caveat', 'Nunito', cursive;
+    letter-spacing: 0.5px;
+    font-size: 1.3rem;
+}
+
+/* 📜 Лист */
+.letter {
+    width: 100%;
+    max-width: 540px;
+    background: #fffaf3;
+    border-radius: 12px;
+    padding: 0 38px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.18),
+        0 8px 20px rgba(214, 51, 132, 0.15);
+    text-align: left;
+
+    /* Згорнутий стан */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-20px) scaleY(0.95);
+    transform-origin: top center;
+    transition:
+        max-height 1s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.6s ease 0.3s,
+        transform 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s,
+        padding 0.6s ease;
+    background-image:
+        repeating-linear-gradient(
+            transparent 0,
+            transparent 31px,
+            rgba(214, 51, 132, 0.08) 32px
+        );
+}
+
+.letter.show {
+    max-height: 2000px;
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    padding: 38px;
+}
+
+.letter-content {
+    font-family: 'Caveat', 'Nunito', cursive;
+    font-size: 1.45rem;
+    color: #4a1f3a;
+    line-height: 1.6;
+}
+
+.letter-content p {
+    margin-bottom: 14px;
+    color: #4a1f3a;
+    font-size: 1.45rem;
+    line-height: 1.6;
+    font-family: inherit;
+}
+
+.letter-greeting {
+    font-weight: 700;
+    color: #c2185b;
+    font-size: 1.7rem !important;
+    margin-bottom: 18px !important;
+}
+
+.letter-signature {
+    text-align: right;
+    font-style: italic;
+    color: #c2185b;
+    margin-top: 24px;
+    font-size: 1.5rem !important;
+}
+
+/* Кнопка "Далі" з'являється тільки після відкриття листа */
+.letter-next-btn {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.letter-next-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .letter { padding: 0 22px; }
+    .letter.show { padding: 28px 22px; }
+    .letter-content, .letter-content p { font-size: 1.25rem; }
+    .letter-greeting { font-size: 1.45rem !important; }
+    .letter-signature { font-size: 1.3rem !important; }
+    .envelope { width: 240px; height: 155px; }
+    .envelope-paper-peek { width: 190px; height: 110px; font-size: 2.2rem; }
+    .envelope-flap { height: 78px; }
+}
+
+/* =========================
+   📺 КРОК 4: ВІДЕО В РАМЦІ
+   ========================= */
+#tvStep {
+    position: fixed;
+    inset: 0;
+    z-index: 9996;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    align-items: safe center;
+    text-align: center;
+    padding: 30px 16px;
+    overflow-y: auto;
+
+    background: linear-gradient(-45deg, #ffd6e0, #ffe4ec, #ffc1d1, #ffd1dc, #ffb3c6);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#tvStep.show {
+    display: flex;
+    animation: fadeInUp 0.7s ease both;
+}
+
+#tvStep.fade-out {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.tv-scene {
+    max-width: 760px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.tv-title {
+    font-size: clamp(1.2rem, 3.6vw, 1.8rem);
+    color: #c2185b;
+    font-weight: 800;
+    text-shadow: 1px 1px 0 rgba(214, 51, 132, 0.18);
+    line-height: 1.45;
+    margin: 0;
+    font-style: italic;
+}
+
+/* 🎀 Гарна рамка для відео */
+.video-card {
+    position: relative;
+    width: min(620px, 92vw);
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+    padding: 14px;
+    background: linear-gradient(135deg, #fff 0%, #fff5f8 50%, #ffe4ec 100%);
+    box-shadow:
+        0 25px 60px rgba(194, 24, 91, 0.30),
+        0 8px 20px rgba(0, 0, 0, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    animation: videoCardFloat 5s ease-in-out infinite;
+}
+
+/* Тонка рожева "стрічка" по краю — декор */
+.video-card::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #ec407a, #ff8fa3, #ec407a);
+    background-size: 200% 200%;
+    animation: borderShine 6s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes borderShine {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+/* Сердечка по кутам рамки */
+.video-card::after {
+    content: '💕';
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    font-size: 1.8rem;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 4px 8px rgba(214, 51, 132, 0.35));
+    animation: heartCornerFloat 3s ease-in-out infinite;
+}
+
+@keyframes heartCornerFloat {
+    0%, 100% { transform: rotate(15deg) translateY(0); }
+    50%      { transform: rotate(15deg) translateY(-5px); }
+}
+
+@keyframes videoCardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+.video-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #000;
+    display: block;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 600px) {
+    .video-card {
+        padding: 10px;
+        border-radius: 18px;
+    }
+    .video-card::before {
+        inset: -3px;
+        border-radius: 21px;
+    }
+    .video-card video {
+        border-radius: 10px;
+    }
+    .video-card::after {
+        font-size: 1.4rem;
+        top: -10px;
+        right: -8px;
+    }
+}
+
+/* =========================
+   🎁 СТОРІНКА ПОДАРУНКА
+   ========================= */
+body:has(.gift-container) {
+    align-items: flex-start;
+    padding: 40px 0;
+    overflow-y: auto;
+}
+
+.gift-container {
+    max-width: 760px;
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.gift-intro {
+    font-size: clamp(1rem, 2.6vw, 1.15rem);
+    color: #5d2a4a;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.gift-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    text-align: left;
+}
+
+/* 🎴 Варіанти подарунків */
+.gift-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.gift-card {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.gift-card input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gift-card-inner {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    padding: 22px 16px 18px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    box-shadow: 0 6px 18px rgba(214, 51, 132, 0.12);
+}
+
+.gift-card:hover .gift-card-inner {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(214, 51, 132, 0.22);
+}
+
+.gift-card input:checked + .gift-card-inner {
+    background: rgba(255, 220, 232, 0.92);
+    border-color: #ec407a;
+    box-shadow: 0 10px 28px rgba(236, 64, 122, 0.4);
+    transform: translateY(-3px);
+}
+
+.gift-card input:checked + .gift-card-inner::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: #ec407a;
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+.gift-emoji {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.gift-name {
+    font-weight: 800;
+    color: #c2185b;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.gift-desc {
+    font-size: 0.85rem;
+    color: #6d1b4a;
+    line-height: 1.4;
+}
+
+/* 📝 Поля форми */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    font-weight: 800;
+    color: #c2185b;
+    font-size: 1rem;
+}
+
+.form-field textarea,
+.form-field input[type="file"] {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(255, 192, 209, 0.7);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #4a1f3a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    resize: vertical;
+}
+
+.form-field textarea:focus,
+.form-field input[type="file"]:focus {
+    outline: none;
+    border-color: #ec407a;
+    box-shadow: 0 0 0 4px rgba(236, 64, 122, 0.15);
+}
+
+.form-field input[type="file"] {
+    cursor: pointer;
+    padding: 10px 12px;
+}
+
+.form-field input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #ec407a, #c2185b);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-right: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.file-hint {
+    font-size: 0.85rem;
+    color: #8d4068;
+    font-style: italic;
+}
+
+/* 📤 Кнопка відправки */
+.gift-submit-btn {
+    align-self: center;
+    margin-top: 10px;
+    min-width: 280px;
+}
+
+.gift-submit-btn:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: wait;
+}
+
+.form-status {
+    text-align: center;
+    font-weight: 700;
+    margin-top: 12px;
+    min-height: 1.5em;
+    font-size: 1.05rem;
+}
+
+.form-status.success { color: #2e7d32; }
+.form-status.error   { color: #c62828; }
+.form-status.loading { color: #c2185b; }
+
+/* 🔙 Посилання назад */
+.back-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: #c2185b;
+    text-decoration: none;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+}
+.back-link:hover { opacity: 0.7; }
+
+/* CTA-кнопка на yes.html */
+.gift-cta-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 24px;
+    cursor: pointer;
+}
+
+/* 📱 Мобільна адаптивність */
+@media (max-width: 600px) {
+    .gift-container { padding: 30px 16px; }
+    .gift-options { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gift-card-inner { padding: 18px 10px 14px; }
+    .gift-emoji { font-size: 2.2rem; }
+    .gift-submit-btn { min-width: auto; width: 100%; }
+}
+
+/* =========================
+   💔 СТОРІНКА «НІ» (не здаюся)
+   ========================= */
+.no-container {
+    text-align: center;
+    max-width: 600px;
+}
+
+.no-title {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: #c2185b;
+    font-weight: 900;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 0 rgba(214, 51, 132, 0.18);
+    line-height: 1.3;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+.no-message {
+    font-size: clamp(1.05rem, 2.8vw, 1.2rem);
+    color: #5d2a4a;
+    line-height: 1.6;
+    margin-top: 18px;
+    margin-bottom: 28px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 16px 22px;
+    box-shadow: 0 6px 18px rgba(214, 51, 132, 0.15);
+}
+
+.no-back-btn {
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* =========================
+   📸 МІНІ-АЛЬБОМ З 3 ФОТО
+   ========================= */
+.polaroid-album {
+    position: relative;
+    width: 280px;
+    height: 350px;
+    flex-shrink: 0;
+    perspective: 1200px;
+}
+
+/* Скасовуємо плаваючу анімацію одиночного polaroid'а коли він в альбомі */
+.polaroid-album .polaroid {
+    position: absolute;
+    width: 200px;
+    animation: none;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease,
+                z-index 0s linear 0.2s;
+}
+
+/* Розкладка: ліва, центральна (попереду), права */
+.polaroid-album .polaroid-1 {
+    top: 35px;
+    left: 5px;
+    transform: rotate(-12deg);
+    z-index: 1;
+}
+
+.polaroid-album .polaroid-2 {
+    top: 0;
+    left: 50%;
+    margin-left: -100px;
+    transform: rotate(2deg);
+    z-index: 3;
+}
+
+.polaroid-album .polaroid-3 {
+    top: 45px;
+    right: 5px;
+    transform: rotate(11deg);
+    z-index: 2;
+}
+
+/* Hover на альбом — фотки розкриваються */
+.polaroid-album:hover .polaroid-1 {
+    transform: rotate(-18deg) translate(-30px, -10px);
+    z-index: 4;
+}
+
+.polaroid-album:hover .polaroid-2 {
+    transform: rotate(0deg) translateY(-12px) scale(1.05);
+    z-index: 6;
+}
+
+.polaroid-album:hover .polaroid-3 {
+    transform: rotate(17deg) translate(30px, -5px);
+    z-index: 5;
+}
+
+/* Окремий polaroid у альбомі підіймається ще вище при наведенні */
+.polaroid-album .polaroid:hover {
+    z-index: 10 !important;
+    transform: rotate(0deg) translateY(-20px) scale(1.1) !important;
+    box-shadow:
+        0 28px 50px rgba(0, 0, 0, 0.28),
+        0 8px 18px rgba(214, 51, 132, 0.25);
+}
+
+/* Мобільна адаптивність */
+@media (max-width: 600px) {
+    .polaroid-album {
+        width: 240px;
+        height: 290px;
+    }
+    .polaroid-album .polaroid {
+        width: 160px;
+    }
+    .polaroid-album .polaroid-2 {
+        margin-left: -80px;
+    }
+}
+
+/* =========================
+   📸 КАСТОМНА КНОПКА ЗАВАНТАЖЕННЯ ФАЙЛУ
+   ========================= */
+.file-input-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.file-field {
+    align-items: flex-start;
+}
+
+.file-label {
+    font-weight: 800;
+    color: #c2185b;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.file-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ec407a, #c2185b);
+    color: #fff;
+    border-radius: 14px;
+    padding: 12px 22px;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.35), inset 0 -3px 0 rgba(0,0,0,0.12);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    user-select: none;
+    align-self: flex-start;
+}
+
+.file-button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 24px rgba(194, 24, 91, 0.5), inset 0 -3px 0 rgba(0,0,0,0.12);
+}
+
+.file-button:active {
+    transform: scale(0.97);
+}
+
+.file-button-icon {
+    font-size: 1.2rem;
+}
+
+.file-chosen {
+    font-size: 0.95rem;
+    color: #6d1b4a;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 999px;
+    padding: 6px 14px;
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 2px dashed rgba(194, 24, 91, 0.3);
+}
+
+.file-chosen.has-file {
+    background: rgba(255, 220, 232, 0.95);
+    border-color: #ec407a;
+    color: #c2185b;
+}
+
+/* =========================
+   📱 ПОКРАЩЕНА МОБІЛЬНА АДАПТИВНІСТЬ
+   ========================= */
+
+/* Yes-сторінка та gift-сторінка — середній mobile */
+@media (max-width: 600px) {
+    .yes-container {
+        padding: 30px 18px !important;
+    }
+    .yes-container h1.yes-title {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        line-height: 1.25;
+        margin-bottom: 12px;
+    }
+    .yes-container .gif-container {
+        margin: 14px auto;
+    }
+    .yes-container #cat-gif {
+        width: clamp(140px, 50vw, 200px);
+        height: clamp(140px, 50vw, 200px);
+    }
+    .yes-message {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        margin-top: 8px;
+        padding: 0 4px;
+    }
+    .yes-extra {
+        font-size: 0.95rem;
+        padding: 14px 16px;
+        margin-top: 22px;
+    }
+    .gift-cta-btn {
+        font-size: 1.05rem !important;
+        padding: 13px 22px !important;
+        margin-top: 18px !important;
+        width: 100%;
+        text-align: center;
+        max-width: 360px;
+        line-height: 1.3;
+    }
+
+    /* Gift page */
+    .gift-container h1 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+    .gift-intro {
+        font-size: 0.95rem;
+        margin-bottom: 22px;
+    }
+    .gift-form {
+        gap: 18px;
+    }
+    .form-field label,
+    .file-label {
+        font-size: 0.95rem;
+    }
+    .form-field textarea {
+        font-size: 0.95rem;
+        padding: 10px 14px;
+    }
+    .file-button {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.98rem;
+        padding: 13px 20px;
+    }
+    .file-chosen {
+        width: 100%;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+    .file-hint {
+        font-size: 0.8rem;
+    }
+}
+
+/* Маленький мобільний (типові смартфони) */
+@media (max-width: 414px) {
+    body { font-size: 14px; }
+
+    .yes-container {
+        padding: 24px 14px !important;
+    }
+    .yes-container h1.yes-title {
+        font-size: 1.55rem;
+        line-height: 1.2;
+    }
+    .yes-container #cat-gif {
+        width: 150px;
+        height: 150px;
+    }
+    .yes-message {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .yes-extra {
+        font-size: 0.9rem;
+        padding: 12px 14px;
+    }
+    .gift-cta-btn {
+        font-size: 0.98rem !important;
+        padding: 12px 18px !important;
+    }
+
+    /* Gift cards 2 в ряд, але дрібніше */
+    .gift-options {
+        gap: 10px;
+    }
+    .gift-card-inner {
+        padding: 14px 8px 12px;
+    }
+    .gift-emoji {
+        font-size: 1.9rem;
+        margin-bottom: 4px;
+    }
+    .gift-name {
+        font-size: 0.95rem;
+    }
+    .gift-desc {
+        font-size: 0.78rem;
+    }
+
+    /* Music & heart counter дрібніше */
+    #music-toggle {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Дуже маленький екран */
+@media (max-width: 360px) {
+    .yes-container h1.yes-title {
+        font-size: 1.4rem;
+    }
+    .yes-container #cat-gif {
+        width: 130px;
+        height: 130px;
+    }
+    .gift-options {
+        grid-template-columns: 1fr 1fr;
+    }
+    .gift-card-inner {
+        padding: 12px 6px 10px;
+    }
+}
+
+/* =========================
+   📱 ВИПРАВЛЕННЯ ВІДЕО-КРОКА НА МОБІЛЬНОМУ
+   ========================= */
+@media (max-width: 600px) {
+    /* Дозволити прокрутку та правильне центрування */
+    #videoStep {
+        align-items: flex-start !important;
+        padding: 16px 10px !important;
+    }
+
+    .video-scene {
+        gap: 18px !important;
+        margin: auto 0;
+    }
+
+    /* Телефон і фотоальбом — вертикальний стек */
+    .phone-and-frame {
+        flex-direction: column !important;
+        gap: 24px !important;
+        align-items: center !important;
+    }
+
+    /* Телефон менший і завжди видимий */
+    .phone.landscape {
+        width: 95vw !important;
+        max-width: 480px;
+        aspect-ratio: 16 / 10;
+    }
+
+    /* Альбом фіксованих розмірів і центрований */
+    .polaroid-album {
+        width: 280px !important;
+        height: 290px !important;
+        margin: 0 auto !important;
+    }
+
+    /* Фотки в альбомі — норм розміру щоб видно було */
+    .polaroid-album .polaroid {
+        width: 170px !important;
+    }
+
+    .polaroid-album .polaroid-2 {
+        margin-left: -85px !important;
+    }
+
+    .polaroid-album .polaroid-1 {
+        top: 30px !important;
+        left: 0 !important;
+    }
+
+    .polaroid-album .polaroid-3 {
+        top: 35px !important;
+        right: 0 !important;
+    }
+
+    /* Відключити hover-розкладку на мобільних (тач) */
+    .polaroid-album:hover .polaroid-1,
+    .polaroid-album:hover .polaroid-2,
+    .polaroid-album:hover .polaroid-3 {
+        transform: none;
+    }
+
+    /* Заголовок відео-кроку компактніший */
+    .video-title {
+        font-size: clamp(1.1rem, 5vw, 1.5rem) !important;
+        padding: 0 8px;
+    }
+
+    /* TV-крок теж column і компактний */
+    #tvStep {
+        align-items: flex-start !important;
+        padding: 16px 10px !important;
+    }
+
+    .tv-title {
+        font-size: clamp(1rem, 4.5vw, 1.4rem) !important;
+        padding: 0 4px;
+    }
+
+    .video-card {
+        width: 95vw !important;
+        max-width: 500px;
+    }
+}

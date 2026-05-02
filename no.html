@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffb3c6">
+    <title>Не здаюся 💕</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-bg"></div>
+
+<div class="container no-container">
+    <h1 class="no-title">Я все одно буду намагатися<br>завоювати твоє серце! 💕</h1>
+
+    <div class="gif-container">
+        <img id="cat-gif" src="https://media1.tenor.com/m/uDugCXK4vI4AAAAd/chiikawa-hachiware.gif" alt="">
+    </div>
+
+    <p class="no-message">
+        Я не здамся так просто 🥺<br>
+        Дай мені ще один шанс, будь ласка...
+    </p>
+
+    <a href="index.html?step=question" class="btn next-btn no-back-btn">
+        Повернутись 💕
+    </a>
+</div>
+
+<audio id="bg-music" loop autoplay>
+    <source src="music/beabadoobee - Glue Song (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" onclick="toggleMusic()" title="Увімкнути/вимкнути музику">🔊</button>
+
+<script>
+// 🎵 Музика
+let musicPlaying = true;
+const music = document.getElementById('bg-music');
+if (music) {
+    music.muted = true;
+    music.volume = 0.3;
+    music.play().then(() => { music.muted = false; }).catch(() => {
+        document.addEventListener('click', () => {
+            music.muted = false;
+            music.play().catch(() => {});
+        }, { once: true });
+    });
+}
+function toggleMusic() {
+    const toggle = document.getElementById('music-toggle');
+    if (musicPlaying) { music.pause(); musicPlaying = false; toggle.textContent = '🔇'; }
+    else { music.muted = false; music.play(); musicPlaying = true; toggle.textContent = '🔊'; }
+}
+
+// 💕 Сердечка
+const heartEmojis = ['💕', '💗', '💖', '💝', '💓', '💞', '💘', '🌸'];
+const hc = document.querySelector('.hearts-bg');
+function spawnHeart() {
+    if (!hc) return;
+    const h = document.createElement('span');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = `${Math.random() * 100}%`;
+    h.style.fontSize = `${1 + Math.random() * 1.5}rem`;
+    h.style.animationDuration = `${8 + Math.random() * 8}s`;
+    hc.appendChild(h);
+    setTimeout(() => h.remove(), 16500);
+}
+window.addEventListener('load', () => {
+    for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 300);
+    setInterval(spawnHeart, 800);
+});
+</script>
+
+</body>
+</html>

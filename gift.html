@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffb3c6">
+    <meta name="web3forms-key" content="7ddd85ea-e53e-422a-8a59-5248b55e2f1a">
+    <title>Обери подарунок 🎁</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-bg"></div>
+
+<div class="container gift-container">
+    <h1>Давай оберемо для тебе подарунок 🎁</h1>
+    <p class="gift-intro">
+        Подивись на варіанти, обери що подобається —<br>
+        або напиши/додай фото свого варіанту, я це обов'язково побачу! 🌸
+    </p>
+
+    <form id="giftForm" class="gift-form" enctype="multipart/form-data">
+        <!-- 🔑 Access Key від Web3Forms (заміни на свій!) -->
+        <input type="hidden" name="access_key" value="7ddd85ea-e53e-422a-8a59-5248b55e2f1a">
+        <input type="hidden" name="subject" value="🎁 Дашуля обрала подарунок!">
+        <input type="hidden" name="from_name" value="Відповідь від Дашулі">
+        <!-- захист від спам-ботів -->
+        <input type="checkbox" name="botcheck" style="display:none">
+
+        <!-- 🎁 Варіанти подарунків (заповни своїми ідеями) -->
+        <div class="gift-options">
+            <label class="gift-card">
+                <input type="checkbox" name="gift_1" value="Варіант 1: Прикраса">
+                <div class="gift-card-inner">
+                    <div class="gift-emoji">💍</div>
+                    <div class="gift-name">Варіант 1</div>
+                    <div class="gift-desc">Зустріч з таким класним хлопцем</div>
+                </div>
+            </label>
+
+            <label class="gift-card">
+                <input type="checkbox" name="gift_2" value="Варіант 2: Букет">
+                <div class="gift-card-inner">
+                    <div class="gift-emoji">💐</div>
+                    <div class="gift-name">Варіант 2</div>
+                    <div class="gift-desc">Букет</div>
+                </div>
+            </label>
+
+            <label class="gift-card">
+                <input type="checkbox" name="gift_3" value="Варіант 3: Плюшева іграшка">
+                <div class="gift-card-inner">
+                    <div class="gift-emoji">🧸</div>
+                    <div class="gift-name">Варіант 3</div>
+                    <div class="gift-desc">Солоденьке</div>
+                </div>
+            </label>
+
+            <label class="gift-card">
+                <input type="checkbox" name="gift_4" value="Варіант 4: Похід кудись">
+                <div class="gift-card-inner">
+                    <div class="gift-emoji">🍰</div>
+                    <div class="gift-name">Варіант 4</div>
+                    <div class="gift-desc">Похід в кафе, бо так і не сходили</div>
+                </div>
+            </label>
+        </div>
+
+        <!-- 💬 Текст від Дашулі -->
+        <div class="form-field">
+            <label for="custom_wish">Або напиши свій варіант / побажання:</label>
+            <textarea id="custom_wish" name="custom_wish" rows="4"
+                      placeholder="Напиши, що ти хочеш отримати в подарунок 💕"></textarea>
+        </div>
+
+        <!-- 📸 Фото від Дашулі -->
+        <div class="form-field file-field">
+            <span class="file-label">Можеш додати фото (необов'язково):</span>
+            <label for="photo" class="file-button">
+                <span class="file-button-icon">📸</span>
+                <span class="file-button-text">Обрати фото</span>
+            </label>
+            <input type="file" id="photo" name="photo" accept="image/*" class="file-input-hidden">
+            <span class="file-chosen" id="fileChosen">Файл не вибрано</span>
+            <span class="file-hint">Якщо хочеш додай фото бажаного подарунку 🌸</span>
+        </div>
+
+        <button type="submit" class="btn next-btn gift-submit-btn">
+            Відправити!!!
+        </button>
+
+        <div id="form-status" class="form-status"></div>
+    </form>
+
+    <a href="yes.html" class="back-link">← Повернутись</a>
+</div>
+
+<audio id="bg-music" loop autoplay>
+    <source src="music/beabadoobee - Glue Song (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" onclick="toggleMusic()" title="Увімкнути/вимкнути музику">🔊</button>
+
+<script src="gift-script.js"></script>
+</body>
+</ht

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Маленький подарунок для Дашулі 💕">
+    <meta name="theme-color" content="#ffb3c6">
+    <meta name="web3forms-key" content="7ddd85ea-e53e-422a-8a59-5248b55e2f1a">
+    <title>Дашуля, будеш моєю Дівчиною? 💕</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔥 КРОК 1: ВСТУПНИЙ ЕКРАН -->
+<div id="startScreen">
+    <div class="card">
+        <h1>Привіт, Дашуля! ❤️</h1>
+
+        <p>
+            Я не можу все так залишити, тому спробую знову!
+            Ввімкни звук!!!
+        </p>
+
+        <button class="btn" onclick="startSite()">Готова? 💕</button>
+    </div>
+</div>
+
+<!-- 🎬 КРОК 2: СЦЕНА З ВІДЕО -->
+<div id="videoStep">
+    <div class="video-scene">
+        <h2 class="video-title">Дивись, я тобі дещо покажу... 💕</h2>
+
+        <div class="phone-and-frame">
+            <!-- 📱 Стилізований телефон з відео -->
+            <div class="phone landscape">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <video id="our-video" playsinline loop preload="auto">
+                        <source src="media/our-video-small.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="phone-shine"></div>
+            </div>
+
+            <!-- 🖼 Міні-альбом з 3 фото -->
+            <div class="polaroid-album">
+                <div class="polaroid polaroid-1">
+                    <div class="polaroid-photo">
+                        <img src="media/out-photo1.jpg" alt=""
+                             onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                    </div>
+                    <div class="polaroid-caption">Спогади 🌸</div>
+                </div>
+                <div class="polaroid polaroid-2">
+                    <div class="polaroid-photo">
+                        <img src="media/our-photo.jpg.jpg" alt=""
+                             onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                    </div>
+                    <div class="polaroid-caption">Я і Дашуля 💕</div>
+                </div>
+                <div class="polaroid polaroid-3">
+                    <div class="polaroid-photo">
+                        <img src="media/out-photo2.jpg" alt=""
+                             onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+                    </div>
+                    <div class="polaroid-caption">Разом 💖</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn next-btn" onclick="goToLetter()">Далі 💕</button>
+    </div>
+</div>
+
+<!-- 💌 КРОК 3: ЛИСТ -->
+<div id="letterStep">
+    <div class="letter-scene">
+        <h2 class="letter-title">
+            Я не вмію виражати гарно свої почуття...<br>
+            тому буду говорити як є
+        </h2>
+
+        <!-- Конверт + стрілочка (натиснути для відкриття) -->
+        <div class="envelope-wrap" id="envelopeWrap" onclick="openLetter()">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-paper-peek">💌</div>
+                <div class="envelope-flap"></div>
+            </div>
+            <div class="arrow-down" aria-hidden="true">
+                <span>↓</span>
+            </div>
+            <div class="envelope-hint">Натисни щоб відкрити</div>
+        </div>
+
+        <!-- Лист (з'являється після кліку) -->
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                <p class="letter-greeting">Привіт.</p>
+
+                <p>
+                    Не знаю як ти там, вже не переписуємось і не дзвонимо по вечорам, як це було раніше...
+                </p>
+
+                <p>
+                    Хочу тобі сказати, що ти мені справді дуже сильно сподобалась — я намагався все робити, щоб тобі сподобатись! Я реально хотів бути з тобою і робити тебе щасливішою.
+                </p>
+
+                <p>
+                    Так, можливо я не ідеальний хлопець, але я хочу стати таким для тебе і бути частиною твоєї історії.
+                </p>
+
+                <p>
+                    Можливо я поводжу себе як дитина, але я просто не хочу бути занадто серйозним поруч з тобою. І знаючи, що тобі це не подобається — я буду виправлятись!
+                </p>
+
+                <p>
+                    Після нашого останнього дня спілкування я кожного разу думав про тебе і не можу забути ті дні, які ми проводили разом.
+                </p>
+
+                <p>
+                    Ти єдина людина, яка звернула увагу на те, що мені подобається, і зробила подарунок, про який я мріяв з дитинства. Цьому подарунку я радів більше, ніж усім, які були до цього!
+                </p>
+
+                <p>
+                    Може звісно ти спілкуєшся вже з іншими і не захочеш читати це... але знай — для мене ти будеш тією самою, яку б я хотів бачити в майбутньому, у своїй історії.
+                </p>
+
+                <p class="letter-signature">
+                    Якщо ти дочитала до цього моменту — натискай кнопку «Далі» 💕
+                </p>
+            </div>
+        </div>
+
+        <button class="btn next-btn letter-next-btn" id="letterNextBtn" onclick="goToTV()">Далі 💕</button>
+    </div>
+</div>
+
+<!-- 📺 КРОК 4: ТЕЛЕВІЗОР -->
+<div id="tvStep">
+    <div class="tv-scene">
+        <h2 class="tv-title">
+            Можливо все таки спробуємо довіритись один одному...<br>
+            і ти спробуєш дати мені другий шанс?
+        </h2>
+
+        <div class="video-card">
+            <video id="tv-video" playsinline loop preload="auto">
+                <source src="media/tv-video-small.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <button class="btn next-btn" onclick="goToQuestion()">Далі 💕</button>
+    </div>
+</div>
+
+<!-- 💖 КРОК 5: ОСНОВНИЙ САЙТ З ПИТАННЯМ -->
+<div class="hearts-bg"></div>
+
+<div class="container" id="mainContent">
+    <h1>То може все таки спробуємо...? 💕</h1>
+
+    <div class="gif-container">
+        <img id="cat-gif" src="https://media.tenor.com/EBV7OT7ACfwAAAAj/u-u-qua-qua-u-quaa.gif" alt="cute character">
+    </div>
+
+    <div class="buttons">
+        <button id="yes-btn" onclick="handleYesClick()">Так</button>
+        <button id="no-btn" onclick="handleNoClick()">Ні</button>
+    </div>
+
+    <div id="tease-toast"></div>
+</div>
+
+<!-- 💖 Лічильник зібраних сердець (клацай по фону) -->
+<div id="heart-counter" class="heart-counter" title="Клацай по фону, щоб збирати сердечка">💖 0</div>
+
+<audio id="bg-music" loop autoplay muted>
+    <source src="music/beabadoobee - Glue Song (Lyrics).mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle" onclick="toggleMusic()" title="Увімкнути/вимкнути музику">🔊</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
